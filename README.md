@@ -1,8 +1,10 @@
-# API de Películas 🎬
+# API de Películas
 
 API REST para gestionar un catálogo de películas, construida con **Node.js, Express 5 y MongoDB (Mongoose)**. Incluye registro e inicio de sesión con **JWT**, contraseñas protegidas con **bcrypt**, validación con **Zod**, manejo centralizado de errores en JSON y un rol **admin** que es el único que puede eliminar películas.
 
-Proyecto final del curso Node.js + MongoDB. Autor: **Carlos**.
+
+Proyecto final del curso Node.js + MongoDB. Integrantes: Carlos Valencia.
+
 
 Sin frontend: se prueba con EchoAPI o Postman (colección incluida en `docs/`).
 
@@ -68,20 +70,20 @@ El modelo `Usuario` tiene `nombre`, `email` (único), `passwordHash` (oculto) y 
 
 ## Endpoints
 
-Base: `/api`. Las rutas con 🔒 requieren el encabezado `Authorization: Bearer <token>`.
+Base: `/api`. Las rutas con seguridad requieren el encabezado `Authorization: Bearer <token>`.
 
 | Método | Ruta | Acceso | Descripción | Éxito |
 |---|---|---|---|---|
 | GET | `/salud` | Público | Estado del servidor | 200 |
 | POST | `/auth/registro` | Público | Registrar usuario (`nombre`, `email`, `password`) | 201 |
 | POST | `/auth/login` | Público | Iniciar sesión, devuelve el token | 200 |
-| GET | `/auth/perfil` | 🔒 Token | Datos del dueño del token | 200 |
+| GET | `/auth/perfil` |  Token | Datos del dueño del token | 200 |
 | GET | `/peliculas` | Público | Listar (filtros opcionales abajo) | 200 |
 | GET | `/peliculas/:id` | Público | Ver una película | 200 |
-| POST | `/peliculas` | 🔒 Token | Crear película | 201 |
-| PUT | `/peliculas/:id` | 🔒 Token | Reemplazar todos los campos | 200 |
-| PATCH | `/peliculas/:id` | 🔒 Token | Editar algunos campos | 200 |
-| DELETE | `/peliculas/:id` | 🔒 Token + admin | Eliminar película | 200 |
+| POST | `/peliculas` |  Token | Crear película | 201 |
+| PUT | `/peliculas/:id` |  Token | Reemplazar todos los campos | 200 |
+| PATCH | `/peliculas/:id` |  Token | Editar algunos campos | 200 |
+| DELETE | `/peliculas/:id` |  Token + admin | Eliminar película | 200 |
 
 Filtros del listado (se pueden combinar): `?genero=drama`, `?anio=2010`, `?calificacionMin=8`, `?titulo=orig` (búsqueda parcial sin distinguir mayúsculas).
 
