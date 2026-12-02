@@ -2,7 +2,7 @@
 
 API REST para gestionar un catálogo de películas, construida con **Node.js, Express 5 y MongoDB (Mongoose)**. Incluye registro e inicio de sesión con **JWT**, contraseñas protegidas con **bcrypt**, validación con **Zod**, manejo centralizado de errores en JSON y un rol **admin** que es el único que puede eliminar películas.
 
-Proyecto final del curso Node.js + MongoDB. Integrantes: **Carlos** y **[nombre de la pareja]**.
+Proyecto final del curso Node.js + MongoDB. Autor: **Carlos**.
 
 Sin frontend: se prueba con EchoAPI o Postman (colección incluida en `docs/`).
 
